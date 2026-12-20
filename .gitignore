@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# 依赖 / 本地开发
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+
+# 打包与构建产物
+*.zip
+单文件Worker.js

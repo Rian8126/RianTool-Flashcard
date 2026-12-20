@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RianTool · Flashcard</title>
+<!-- 主屏图标 / 启动画面：iOS 不认 data URI 的 touch icon，必须是真实文件，
+     所以 pages-upload 里额外带了 icon-180/192/512.png 和 manifest.json -->
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="RianTool">
+<meta name="theme-color" content="#f0ece4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<style>
+/* @boot-css-start 下面这段是启动页专用的，打包时会单独抽出来内联进外壳页面，
+   让首屏只依赖这几百字节，不用等整份 app.css */
+/* ===== 启动加载页：HTML 一解析到就能画，首屏渲染完再撤 ===== */
+/* 纯文字版：不放任何图片。图片要等自己的字节到齐才能画，文字不用，
+   而且这张 13KB 的 base64 占掉了启动页四成体积，手机上就是实打实的白屏时间。
+   没有任何入场动画：出现就是最终样子，避免「先闪一下再定住」 */
+#bootScreen{position:fixed;top:0;right:0;bottom:0;left:0;z-index:400;display:flex;
+  align-items:center;justify-content:center;text-align:center;
+  background:#f0ece4;transition:opacity .22s ease .06s}
+body.dark #bootScreen{background:#1a1a1a}
+.boot-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:transform .2s cubic-bezier(.6,0,.9,.45),opacity .2s ease-in;transform-origin:center center}
+.boot-name{font-size:42px;font-weight:700;letter-spacing:-.035em;line-height:1.1;color:#3d5a80}
+body.dark .boot-name{color:#9db4d0}
+.boot-sub{margin-top:12px;font-size:13px;font-weight:500;color:#9c9384;letter-spacing:.22em}
+body.dark .boot-sub{color:#7d7d7d}
+.boot-loading{margin-top:30px;font-size:12px;color:#9c9384;letter-spacing:.14em}
+body.dark .boot-loading{color:#7d7d7d}
+/* 只有这排小点在动，用来表示「还在加载」 */
+.boot-dots i{display:inline-block;width:3px;height:3px;margin-left:3px;border-radius:50%;
+  background:currentColor;vertical-align:middle;opacity:.25;animation:bootDot 1.1s ease-in-out infinite}
+.boot-dots i:nth-child(2){animation-delay:.16s}
+.boot-dots i:nth-child(3){animation-delay:.32s}
+@keyframes bootDot{0%,100%{opacity:.2}40%{opacity:.85}}
+/* 结束时：文字收缩 + 整页淡出，露出下面的界面 */
+#bootScreen.closing .boot-inner{transform:scale(.7);opacity:0}
+#bootScreen.closing{opacity:0;pointer-events:none}
+#bootScreen.done{display:none}
+@media(prefers-reduced-motion:reduce){
+  .boot-dots i{animation:none;opacity:.5}
+  #bootScreen.closing .boot-inner{transition:none}
+}
+/* @boot-css-end */
+</style>
+<script>
+// 并行预取 app.css / app.js，不阻塞解析。启动页只依赖上面那几百字节内联样式，
+// 所以第一帧不用等这两个文件；界面什么时候露面，由页面末尾的加载器决定。
+window.__bootFetch = (function(){
+  function get(u){
+    if (!window.fetch) return null;
+    return fetch(u, { credentials: 'same-origin' }).then(function(r){
+      if (!r.ok) throw new Error(u + ' ' + r.status);
+      return r.text();
+    });
+  }
+  return { css: get('app.css?v=20261030-0714'), js: get('app.js?v=20261030-0714') };
+})();
+</script>
+
+</head>
+<body>
+
+<!-- 启动加载页：只放文字，不放图片 —— 图片要等字节到齐才能画，文字不用 -->
+<div id="bootScreen">
+  <div class="boot-inner">
+    <div class="boot-name">RianTool</div>
+    <div class="boot-sub">背单词 · Flashcard</div>
+    <div class="boot-loading">加载中<span class="boot-dots"><i></i><i></i><i></i></span></div>
+  </div>
+</div>
+<script>
+// 兜底：主脚本要是挂了，加载页不能把界面永远挡住
+window.__bootStart = performance.now();
+// 先把深色类补上：主脚本还早着，不加这一行深色用户会先看到一块米色启动页
+(function earlyTheme(){
+  try {
+    var t = localStorage.getItem('vocab_theme') || 'auto';
+    if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+(function guard(){
+  setTimeout(function(){
+    var b = document.getElementById("bootScreen");
+    if (!b || b.classList.contains("closing") || b.classList.contains("done")) return;
+    if (document.readyState === "loading") return guard(); // 还在下载/解析，接着等
+    // 主程序已经跑起来了、只是没来得及撤掉加载页 → 直接撤
+    if (window.__appStarted) {
+      b.classList.add("closing"); setTimeout(function(){ b.classList.add("done"); }, 360);
+      return;
+    }
+    // 主程序压根没跑起来（断网、请求失败）→ 别把没样式的界面放出来，给个重试提示
+    var t = b.querySelector(".boot-loading");
+    if (t) t.textContent = "加载超时，点一下重试";
+    b.style.cursor = "pointer";
+    b.onclick = function(){ location.reload(); };
+  }, 8000);
+})();
+</script>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-full">RianTool <span class="brand-sub">· Flashcard</span></span>
+    </div>
+    <div class="topbar-actions">
+      <button class="nav-link active" data-view="home" onclick="navTo('home')">词表</button>
+      <button class="nav-link" data-view="hardwords" onclick="navTo('hardwords')">难词本</button>
+      <button class="nav-link" data-view="draw" onclick="navTo('draw')">抽词</button>
+      <button class="nav-link" data-view="settings" onclick="openSettings()">设置</button>
+      <button class="nav-burger" id="navBurger" onclick="toggleNavSheet()" aria-label="菜单" title="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <button class="acct-btn" id="acctBtn" onclick="onAccountClick()" title="云端账号">
+        <span class="acct-av-wrap">
+          <span class="acct-avatar" id="acctAvatar"></span>
+          <span class="acct-dot" id="acctDot"></span>
+        </span>
+        <span class="acct-name" id="acctName">登录</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 手机端：四条入口收进汉堡菜单，点开从顶部下拉，占 1/3 屏 -->
+  <div class="nav-scrim" id="navScrim" onclick="closeNavSheet()"></div>
+  <div class="nav-sheet" id="navSheet">
+    <div class="nav-sheet-head">功能</div>
+    <button class="nav-link sheet-link active" data-view="home" onclick="closeNavSheet();navTo('home')">词表</button>
+    <button class="nav-link sheet-link" data-view="hardwords" onclick="closeNavSheet();navTo('hardwords')">难词本</button>
+    <button class="nav-link sheet-link" data-view="draw" onclick="closeNavSheet();navTo('draw')">抽词</button>
+    <button class="nav-link sheet-link" data-view="settings" onclick="openSettings();closeNavSheet()">设置</button>
+  </div>
+
+  <input type="file" id="fileInput" accept=".csv,text/csv" multiple>
+
+  <!-- ===== Home: List Manager ===== -->
+  <div class="view active" id="view-home">
+    <div class="home-header">
+      <div class="home-title">我的词表</div>
+      <div class="home-actions">
+        <div class="search-wrap" id="searchWrap">
+          <button class="search-toggle" id="searchToggle" onclick="toggleSearch()" title="搜索词表或单词" aria-label="搜索词表或单词">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </button>
+          <div class="search-field">
+            <input type="text" id="searchInput" placeholder="搜索词表或单词…" autocomplete="off"
+              oninput="doSearch(this.value)" onfocus="doSearch(this.value)">
+          </div>
+          <div id="searchResults"></div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('folder')">+ 新建文件夹</button>
+      </div>
+    </div>
+    <div class="list-scroll" id="listContainer"></div>
+  </div>
+
+  <!-- ===== Study ===== -->
+  <div class="view" id="view-study">
+    <div class="study-header">
+      <div class="progress-info"><b id="progCur">0</b> / <span id="progTotal">0</span></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="deck-tag" id="deckTag"></div>
+        <button onclick="confirmExit()" style="background:none;border:none;color:#999;font-size:13px;cursor:pointer;padding:4px 8px">退出</button>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    <div class="card-stage">
+      <div class="study-card" id="studyCard">
+        <div class="card-pos" id="cardPos"></div>
+        <div class="card-word" id="cardWord"></div>
+        <div class="card-meaning" id="cardMeaning"></div>
+        <div class="card-stars" id="cardStars"></div>
+      </div>
+    </div>
+    <div class="actions" id="actionRow">
+      <button class="action-btn btn-dontknow" id="btnDontKnow" onclick="guessPhase===0?firstGuess('dontknow'):confirmGuess('dontknow')">不认识</button>
+      <button class="action-btn btn-know" id="btnKnow" onclick="guessPhase===0?firstGuess('know'):confirmGuess('know')">认识</button>
+    </div>
+    <div class="shortcut-hint"><kbd>←</kbd> 不认识 &nbsp;·&nbsp; <kbd>→</kbd> 认识 &nbsp;·&nbsp; 键盘点两次完成判断</div>
+  </div>
+
+  <!-- ===== Done ===== -->
+  <div class="view" id="view-done">
+    <div class="done-screen">
+      <div class="done-title" id="doneTitle">本轮完成！</div>
+      <div class="done-stats" id="doneStats"></div>
+      <div id="drawResult" class="dr-card" style="display:none">
+        <div class="dr-head">
+          <div class="dr-title">本次仍不认识的词<span class="dr-count" id="drCount"></span></div>
+          <button id="drMaskBtn" class="tb-pill" onclick="toggleDkMask()" title="遮盖释义：已关闭，点此开启（用灰块盖住释义）">遮盖释义</button>
+        </div>
+        <div class="dr-thead"><span>单词</span><span>释义</span></div>
+        <div class="dr-body" id="drBody"></div>
+      </div>
+      <div class="done-actions" id="doneActions">
+        <button class="btn btn-primary" onclick="restartStudy()">再来一轮</button>
+        <button class="btn btn-ghost" onclick="leaveStudy()">返回词表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Edit List ===== -->
+  <div class="view" id="view-edit">
+    <div class="edit-header">
+      <div class="edit-title" id="editTitle"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="pendingUploadList={fid:editingFolderId,lid:editingListId};document.getElementById('fileInput').click()">上传 CSV 追加</button>
+        <button class="btn btn-ghost" onclick="toggleBulkEdit()">批量粘贴</button>
+        <button class="btn btn-ghost" onclick="showView('home')">返回</button>
+      </div>
+    </div>
+    <div class="add-word-form">
+      <input type="text" id="newWord" placeholder="英文单词" onkeydown="enterToAdd(event,addWord)">
+      <input type="text" id="newMeaning" placeholder="中文释义" onkeydown="enterToAdd(event,addWord)">
+      <button onclick="addWord()">添加</button>
+    </div>
+    <div id="bulkEditBox" style="display:none;padding:12px 20px">
+      <textarea id="bulkEditText" placeholder="从 Excel 复制两列（英文	中文）粘贴到这里，每行一个词" style="width:100%;height:100px;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;resize:vertical;font-family:monospace"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="toggleBulkEdit()">取消</button>
+        <button class="btn btn-primary" onclick="bulkAddWords()">导入</button>
+      </div>
+    </div>
+    <div class="word-table" id="wordTable"></div>
+  </div>
+
+  <!-- ===== Hard Words ===== -->
+  <div class="view" id="view-hardwords">
+    <div class="edit-header">
+      <div class="edit-title">难词本</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" id="studyAllHardBtn" onclick="studyAllHard()">背诵难词</button>
+        <button class="btn btn-ghost" onclick="exportAllHard()">导出 CSV</button>
+      </div>
+    </div>
+    <div class="star-filter" id="starFilter"></div>
+    <div class="hw-scroll" id="hwContainer"></div>
+  </div>
+
+  <!-- ===== Draw (抽词) — 整屏界面 ===== -->
+  <div class="view" id="view-draw">
+    <div class="edit-header">
+      <div class="edit-title">抽词</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="leaveDraw()">返回</button>
+      </div>
+    </div>
+    <div class="hw-scroll" style="padding:0 0 20px">
+      <div class="draw-label">范围</div>
+      <div class="draw-row">
+        <button class="btn btn-ghost draw-scope" data-scope="all" onclick="drawScope('all')">全部单词</button>
+        <button class="btn btn-ghost draw-scope" data-scope="hard" onclick="drawScope('hard')">仅难词本</button>
+      </div>
+      <div class="draw-label">选择词表（文件夹）</div>
+      <div id="drawFolders" class="draw-row" style="max-height:200px;overflow-y:auto"></div>
+      <div id="drawStarBlock" style="display:none">
+        <div class="draw-label">星级（可多选）</div>
+        <div class="draw-row" id="drawStars"></div>
+      </div>
+      <div class="draw-label">数量</div>
+      <div class="draw-row">
+        <button class="btn btn-ghost draw-count" data-n="0" onclick="drawCount(0)">全部</button>
+        <button class="btn btn-ghost draw-count" data-n="10" onclick="drawCount(10)">10</button>
+        <button class="btn btn-ghost draw-count" data-n="20" onclick="drawCount(20)">20</button>
+        <button class="btn btn-ghost draw-count" data-n="50" onclick="drawCount(50)">50</button>
+        <input type="number" id="drawCustomN" placeholder="自定义" min="1" oninput="drawCustomTyped(this)" style="width:90px;padding:7px 10px;border:1px solid #ccc5b5;border-radius:8px;font-size:13px;box-sizing:border-box;height:auto;margin:0">
+      </div>
+      <div style="margin-top:24px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-primary" onclick="startDraw()">开始抽词</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">新建</h3>
+    <input type="text" id="modalInput" placeholder="名称">
+    <div class="modal-btns">
+      <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" id="modalConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- Exit Confirm Modal -->
+<div class="modal-overlay" id="exitOverlay" style="z-index:210">
+  <div class="modal" style="max-width:340px;width:90%;padding:24px">
+    <div style="font-size:15px;line-height:1.6;margin-bottom:20px">中途退出这一轮就作废了：已经选过的词全部不算，不会记进难词本，也不会同步到云端</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeExitDialog()">取消</button>
+      <button class="btn btn-primary" onclick="doExit()">确认退出</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirmOverlay" style="z-index:200">
+  <div class="modal" style="max-width:320px;width:90%;padding:24px">
+    <div style="font-size:15px;line-height:1.6;margin-bottom:20px" id="confirmText"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-ghost" id="confirmCancel">算了</button>
+      <button class="btn btn-primary" id="confirmOk">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- Study Order Modal -->
+<div class="modal-overlay" id="orderOverlay" style="z-index:150">
+  <div class="modal" style="max-width:400px;width:92%;padding:0;overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #eee">
+      <h3 style="margin:0">选择背词顺序</h3>
+      <button onclick="closeOrderModal()" style="font-size:20px;color:#999;padding:4px 8px">✕</button>
+    </div>
+    <div id="orderOptions" style="padding:14px 16px;display:flex;flex-direction:column;gap:8px"></div>
+    <div style="padding:10px 20px 14px;font-size:12px;color:#aaa;text-align:center;line-height:1.5">
+      点击选项即开始 · 记住上次选择，按 <kbd style="font-family:inherit;background:#f0ece4;border-radius:4px;padding:1px 5px">Enter</kbd> 直接沿用
+    </div>
+  </div>
+</div>
+
+<!-- Draw is now view-draw above -->
+
+<!-- Settings Drawer -->
+<div class="modal-overlay drawer-overlay" id="settingsOverlay">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div class="drawer-title">设置</div>
+      <button class="drawer-x" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="drawer-tab on" data-cat="data" onclick="settingsTab('data')">📁 数据</button>
+      <button class="drawer-tab" data-cat="appearance" onclick="settingsTab('appearance')">🎨 外观</button>
+      <button class="drawer-tab" data-cat="guard" onclick="settingsTab('guard')">🛡 防误触</button>
+    </div>
+    <div class="drawer-body">
+      <!-- Data settings -->
+      <div id="settings-panel-data">
+        <div style="font-size:16px;font-weight:700;margin-bottom:16px">数据存储</div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:13px;color:#888;margin-bottom:6px">当前状态</div>
+          <div id="settingsDataLoc" style="font-size:14px;color:#555"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <button class="btn btn-primary" style="flex:1" onclick="chooseDataFolder()">连接数据文件夹</button>
+          <button class="btn btn-ghost" onclick="pickNewFolder()">更换文件夹</button>
+        </div>
+        <div style="font-size:16px;font-weight:700;margin:22px 0 12px">云端同步</div>
+        <div style="margin-bottom:10px">
+          <div style="font-size:13px;color:#888;margin-bottom:6px">Worker 地址</div>
+          <input id="cloudUrlInput" placeholder="https://vocab-sync.你的子域.workers.dev" style="width:100%;height:36px;padding:0 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;box-sizing:border-box;font-family:inherit">
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <button class="btn btn-ghost" onclick="saveCloudUrl()">保存地址</button>
+          <button class="btn btn-ghost" onclick="testCloud()">测试连接</button>
+          <button class="btn btn-ghost" onclick="onAccountClick()">账号</button>
+        </div>
+        <div id="cloudStatusLine" style="font-size:13px;color:#555;margin-bottom:12px;line-height:1.5"></div>
+        <div class="settings-hint" style="font-size:12px;color:#aaa;line-height:1.6;padding:12px;background:#faf8f3;border-radius:8px">
+          所有词表和难词数据保存在你指定文件夹的 vocab-data.json 中。每次刷新页面后需点「连接数据文件夹」重新授权。
+        </div>
+      </div>
+      <!-- Appearance settings -->
+      <div id="settings-panel-appearance" style="display:none">
+        <div style="font-size:16px;font-weight:700;margin-bottom:16px">外观</div>
+        <div style="font-size:13px;color:#888;margin-bottom:12px">背景模式</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost theme-btn" data-theme="light" onclick="setTheme('light')">☀ 亮色</button>
+          <button class="btn btn-ghost theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 暗色</button>
+          <button class="btn btn-ghost theme-btn" data-theme="auto" onclick="setTheme('auto')">自动</button>
+        </div>
+        <div class="settings-hint" style="font-size:12px;color:#aaa;margin-top:12px;line-height:1.6;padding:12px;background:#faf8f3;border-radius:8px">自动模式跟随系统外观设置。</div>
+      </div>
+      <div id="settings-panel-guard" style="display:none">
+        <div style="font-size:16px;font-weight:700;margin-bottom:16px">防误触</div>
+        <button class="btn btn-ghost" id="suppressStarWarnBtn" onclick="toggleSuppressStarWarnUI()">1分钟内不再提示取消星星确认</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- List View Modal -->
+<div class="modal-overlay" id="listModalOverlay">
+  <div class="modal" style="max-width:640px;width:92%;height:70vh;display:flex;flex-direction:column;padding:0;overflow:hidden">
+    <div class="lm-head">
+      <h3 id="listModalTitle" class="lm-title"></h3>
+      <div class="lm-tools">
+        <button id="lmMultiBtn" class="tb-pill" onclick="lmToggleMulti()">批量管理</button>
+        <button id="lmToggleHard" class="tb-pill" onclick="lmToggleHard()">仅难词</button>
+        <button id="lmMaskBtn" class="tb-pill" onclick="lmToggleMask()">遮盖释义</button>
+        <button id="lmEditBtn" class="tb-pill icon" onclick="lmToggleEdit()" title="编辑模式：开启后可修改单词和释义">✎</button>
+      </div>
+      <button class="lm-close" onclick="closeListModal()" aria-label="关闭">✕</button>
+    </div>
+    <div id="lmAddForm">
+      <input type="text" id="lmWord" placeholder="英文单词">
+      <input type="text" id="lmMeaning" placeholder="中文释义">
+      <button class="lm-add-btn" onclick="lmAddWord()">添加</button>
+    </div>
+    <div id="lmMultiBar" style="display:none;gap:8px;padding:10px 20px;border-bottom:1px solid #f0ece4;align-items:center">
+      <span id="lmSelCount" style="font-size:13px;color:#666">已选 0 个</span>
+      <button onclick="lmSelectAll()" style="font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid #ccc5b5;color:#888;background:transparent;cursor:pointer">全选</button>
+      <button onclick="lmDeleteSelected()" style="font-size:12px;padding:5px 12px;border-radius:20px;border:none;color:#fff;background:#c0392b;cursor:pointer">删除选中</button>
+    </div>
+    <div id="lmWordList" style="flex:1;overflow-y:auto;padding:8px 0"></div>
+  </div>
+</div>
+
+<!-- 登录前的本地改动：询问是否同步 -->
+<div class="modal-overlay" id="mergeOverlay" style="z-index:170">
+  <div class="modal" style="max-width:400px;width:92%;padding:0;overflow:hidden">
+    <div class="acct-head">
+      <div>
+        <div class="acct-head-title" id="mergeTitle">登录前的改动要同步吗？</div>
+        <div class="acct-head-sub" id="mergeSub">这台设备在你登录前改过词库，还没上传</div>
+      </div>
+    </div>
+    <div style="padding:6px 20px 18px">
+      <div class="acct-row"><span>本机</span><b id="mergeLocalStat">—</b></div>
+      <div class="acct-row"><span>云端</span><b id="mergeCloudStat">—</b></div>
+      <div class="acct-notice" style="display:block;margin-top:14px">
+        合并后两边都会变成「本机 + 云端」的合集，谁都不会覆盖谁。
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-primary" style="flex:1;height:38px" onclick="resolveMerge('merge')">合并并上传</button>
+        <button class="btn btn-ghost" style="flex:1;height:38px" onclick="resolveMerge('later')">暂不上传</button>
+      </div>
+      <div style="font-size:11px;color:#999;margin-top:10px;line-height:1.6">
+        选「暂不上传」不会删除本机任何内容，右下角会出现上传按钮，你随时可以自己传。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 手动刷新按钮（常驻右下角：单击拉取云端，长按刷新整页） -->
+<button class="refresh-fab" id="refreshFab" aria-label="刷新">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+  </svg>
+  <span class="fab-dot"></span>
+  <span class="fab-tip" id="refreshFabTip">单击拉取云端最新（长按刷新页面）</span>
+</button>
+
+<!-- 手动上传按钮（右下角，有未上传改动时出现） -->
+<button class="sync-fab" id="syncFab" onclick="onFabClick()" aria-label="上传至云端">
+  <svg id="syncFabIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 16V6"/><path d="M8 10l4-4 4 4"/><path d="M20 16.5A3.5 3.5 0 0 0 17.5 10h-.7A5.5 5.5 0 1 0 6 12.6"/>
+  </svg>
+  <span class="fab-dot"></span>
+  <span class="fab-tip" id="syncFabTip">数据有改动，请手动上传至云端</span>
+</button>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginOverlay" style="z-index:160">
+  <div class="modal" style="max-width:380px;width:92%;padding:0;overflow:hidden">
+    <div class="acct-head">
+      <div>
+        <div class="acct-head-title" id="authTitle">登录云端账号</div>
+        <div class="acct-head-sub" id="authSub">登录后词库在你的设备之间自动同步</div>
+      </div>
+      <button class="acct-x" onclick="closeLogin()">✕</button>
+    </div>
+    <div style="padding:16px 20px 20px">
+      <div class="acct-tabs" id="authTabs">
+        <button class="acct-tab on" id="tabLogin" onclick="setAuthMode('login')">登录</button>
+        <button class="acct-tab" id="tabReg" onclick="setAuthMode('register')">注册新账号</button>
+      </div>
+      <div class="acct-field">
+        <label>账号</label>
+        <input type="text" id="loginUser" autocomplete="username" placeholder="账号名，2–24 位" onkeydown="enterToAdd(event, submitAuth)">
+      </div>
+      <div class="acct-field">
+        <label>密码</label>
+        <input type="password" id="loginPass" autocomplete="current-password" placeholder="至少 6 位" onkeydown="enterToAdd(event, submitAuth)">
+      </div>
+      <div class="acct-field" id="regPass2Field" style="display:none">
+        <label>确认密码</label>
+        <input type="password" id="regPass2" autocomplete="new-password" placeholder="再输一次" onkeydown="enterToAdd(event, submitAuth)">
+      </div>
+      <label class="acct-remember"><input type="checkbox" id="loginRemember" checked> 30 天内免登录</label>
+      <div class="acct-err" id="loginErr"></div>
+      <button class="btn btn-primary" id="loginBtn" style="width:100%;height:40px;font-size:14px" onclick="submitAuth()">登录</button>
+      <div class="acct-notice" id="loginNotice"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Account Drawer -->
+<div class="modal-overlay drawer-overlay" id="acctOverlay">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title">云端账号</div>
+        <div class="acct-head-sub">词库同步在你自己的 Cloudflare 账号下</div>
+      </div>
+      <button class="drawer-x" onclick="closeAccount()">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="acct-row"><span>账号</span><b id="acctUserName">—</b></div>
+      <div class="acct-row"><span>云端地址</span><b id="acctUrl">—</b></div>
+      <div class="acct-row"><span>同步状态</span><b id="acctSyncState">—</b></div>
+      <div class="acct-row"><span>上次同步</span><b id="acctLastSync">—</b></div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-primary" style="flex:1" onclick="syncNow()">立即同步</button>
+        <button class="btn btn-ghost" onclick="doLogout()">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 排列方式选择菜单 -->
+<div class="sort-menu" id="sortMenu"></div>
+
+<!-- 单词悬停小窗 -->
+<div class="lm-tip" id="lmTip">
+  <div class="lm-tip-word" id="lmTipWord"></div>
+  <div class="lm-tip-meaning" id="lmTipMeaning"></div>
+</div>
+
+<!-- 主程序：故意写成 type="text/plain"，让它先当「惰性文本」待着。
+     浏览器解析到普通 <script> 会当场停下执行，手机上这一停就是一两秒，
+     而 Safari 要等整份文档解析完才画第一帧 —— 加载页还没上屏就被卡住了。
+     改成惰性文本后解析几毫秒就结束，加载页立刻可见，主程序由下面的加载器
+     在第一帧画完之后再用 blob 执行（仍然是全局作用域，onclick 里照旧能调）。 -->
+
+
+<script>
+// 主程序加载器。三条铁律：
+//   1. 启动页必须尽快上屏 —— 样式是内联的，脚本是预取的，谁都不挡第一帧
+//   2. 绝不能让界面在没有样式的状态下露脸 —— 所以先把整份 app.css 塞进 <style>，
+//      样式是整体生效的，不可能出现「闪一下半成品」
+//   3. 样式和脚本都到齐、并且启动页已经画过一帧之后，才把界面放出来
+(function(){
+  var started = false, painted = false, ready = false, payload = null;
+
+  function afterPaint(cb){
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(cb, 0); }); });
+    } else setTimeout(cb, 0);
+  }
+
+  function runInline(text){
+    var s = document.createElement('script');
+    s.textContent = text;
+    document.body.appendChild(s);
+  }
+
+  function showCss(text){
+    var st = document.createElement('style');
+    st.id = 'appCssInline';
+    st.textContent = text;
+    document.head.appendChild(st);
+  }
+
+  // 没有 fetch 的老浏览器（iOS 10 以前）：老实挂外链，慢一点但不会错
+  function fallback(){
+    if (started) return;
+    started = true;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'app.css?v=20261030-0714';
+    l.onload = l.onerror = function(){
+      var s = document.createElement('script');
+      s.src = 'app.js?v=20261030-0714';
+      document.body.appendChild(s);
+    };
+    document.head.appendChild(l);
+  }
+
+  function maybeStart(){
+    if (started || !painted || !ready) return;
+    started = true;
+    window.__appStarted = true;
+    showCss(payload[0]);
+    runInline(payload[1]);
+  }
+
+  var F = window.__bootFetch || {};
+  if (!F.css || !F.js) { afterPaint(fallback); return; }
+
+  afterPaint(function(){ painted = true; maybeStart(); });
+  Promise.all([F.css, F.js]).then(function(r){
+    payload = r; ready = true; maybeStart();
+  }, function(e){
+    console.error('资源预取失败，改走外链', e);
+    afterPaint(fallback);
+  });
+})();
+</script>
+</body>
+</html>
