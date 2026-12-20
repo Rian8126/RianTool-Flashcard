@@ -11,6 +11,15 @@
 加了一个 `_worker.js` 做后端，用 Workers KV 存账号和词库，于是手机、平板、电脑上打开的是同一份数据。
 整个项目没有任何 npm 依赖，也不需要打包步骤，`git push` 之后 Cloudflare 会自动部署。
 
+<p align="center">
+  <img src="docs/screenshots/home.png" width="196" alt="词表列表">
+  <img src="docs/screenshots/card-front.png" width="196" alt="卡片正面">
+  <img src="docs/screenshots/card-reveal.png" width="196" alt="显示释义">
+  <img src="docs/screenshots/hard-words.png" width="196" alt="难词本">
+  <img src="docs/screenshots/preview.png" width="196" alt="预览与编辑">
+</p>
+<p align="center"><sub>词表列表 · 卡片正面 · 两步确认的第二屏 · 难词本 · 预览与编辑</sub></p>
+
 ## 三种用法
 
 | 用法 | 适合谁 | 数据存在哪 |
@@ -62,6 +71,7 @@ Workers KV  (VOCAB_KV)
 ├─ manifest.json   # PWA 声明
 ├─ icon-*.png      # 主屏图标 180 / 192 / 512
 ├─ docs/USAGE.md   # 使用手册
+├─ docs/screenshots/  # 界面截图（README 用）
 ├─ update/         # 历史版本存档（可以看到项目一路是怎么长起来的）
 └─ tools/          # build-single.mjs：把单文件版拆成上面这套结构
 ```
@@ -129,6 +139,8 @@ SRC=~/Desktop/index.html node tools/build-single.mjs
 I tried a bunch of vocabulary apps as a student — either clunky or paid — so I built my own: a single page,
 no framework, no build step, running on Cloudflare Pages with a tiny `_worker.js` backend and Workers KV
 for per-user storage. Deploy it to your own Cloudflare account and your phone, tablet and laptop share one word list.
+
+Interface screenshots are at the top of this README (full size in [`docs/screenshots/`](docs/screenshots/)).
 
 ### Features
 
