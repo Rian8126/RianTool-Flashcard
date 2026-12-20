@@ -28,6 +28,9 @@
 | 部署到自己的 Cloudflare Pages | 想在多设备同步 | 你自己的 Workers KV（免费额度足够个人使用） |
 | 单文件 Worker 版 | 不想用 Git，直接粘贴到 CF 后台 | 同上 |
 
+不想连 GitHub 也行：到 [Releases](https://github.com/Rian8126/RianTool-Flashcard/releases) 下载
+`RianTool-Flashcard-v0.2.1-pages.zip`（约 100 KB，就是可直接部署的 9 个文件），解压后拖进 Pages 的 Upload assets 即可。
+
 ## 功能
 
 - **词表管理**：文件夹 → 词表 → 单词 三级结构，支持重命名、折叠、自动排序、CSV 批量导入

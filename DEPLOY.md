@@ -96,7 +96,7 @@ https://<你的项目名>.pages.dev/api/health
 
 ## 方案 B：直接上传（不想连 GitHub）
 
-1. 在仓库页面 **Code → Download ZIP**，解压
+1. 到 [Releases](https://github.com/Rian8126/RianTool-Flashcard/releases) 下载 `RianTool-Flashcard-v0.2.1-pages.zip` 并解压（约 100 KB，里面就是那 9 个文件；想自己从仓库打包也行）
 2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Upload assets**
 3. 把解压出来的文件**全选拖进去**（注意：要的是文件本身，不要多套一层文件夹）
 4. Deploy 之后，按上面的 **A3 → A4 → A5 → A6** 建 KV、绑定、设变量、重新部署
